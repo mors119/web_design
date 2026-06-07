@@ -1,87 +1,183 @@
 @charset "utf-8";
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-li {
-  list-style: none;
-}
 a {
   text-decoration: none;
   color: inherit;
 }
-img {
-  vertical-align: top;
-  max-width: 100%;
+li {
+  list-style: none;
 }
-button {
-  cursor: pointer;
+
+:root {
+  --main-color: #0066cc;
+  --sub-color: #003366;
+  --point-color: orange;
 }
+
+/* wrap */
 body {
   background: #fff;
   color: #333;
+  max-width: 100%;
+  position: relative;
 }
 
-/*  */
 .inner {
   width: 1200px;
   margin: 0 auto;
 }
 
-/* 헤더 */
+/* header */
 #header {
   height: 100px;
-  border: 1px solid red;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-}
-
-#header .nav > ul {
-  display: flex;
-  width: 800px;
-}
-#header .nav > ul > li {
-  width: 180px;
-  text-align: center;
+  padding-top: 20px;
   position: relative;
-  height: 35px;
-  border: 1px solid red;
 }
-#header .nav > ul > li > a:hover {
-  background-color: #ddd;
+#header .logo {
+  width: 180px;
+  height: 40px;
 }
 
-#header a {
-  display: inline-block;
-  line-height: 35px;
-  width: 100%;
+#header .logo a {
+  display: block;
+}
+#header .logo img {
+  display: block;
+}
+
+.nav {
+  position: absolute;
+  top: 30px;
+  left: 400px;
   text-align: center;
 }
-#header .depth {
-  position: absolute;
-  width: 100%;
-}
-#hader .depth > li {
-  height: 35px;
-}
 
-.slide {
-  height: 300px;
-  border: 1px solid red;
-}
-.content {
-  height: 200px;
-  border: 1px solid red;
+.nav > ul {
   display: flex;
 }
-.content article {
-  width: 400px;
-  border: 1px solid red;
+
+.nav a {
+  display: block;
 }
-footer {
+
+.nav > ul > li {
+  width: 200px;
+  height: 30px;
+  line-height: 30px;
+  background-color: var(--main-color);
+  color: #ddd;
+}
+.nav .su {
+  max-height: 0;
+  overflow: hidden;
+}
+.nav > ul > li:hover {
+  background-color: var(--sub-color);
+  color: #fff;
+}
+
+.nav > ul > li:hover > ul {
+  background-color: var(--sub-color);
+  color: #fff;
+}
+
+.nav > ul > li:hover > .su {
+  max-height: 200px;
+  transition: all 0.5s;
+}
+
+.nav .su > li {
+  height: 30px;
+  line-height: 30px;
+}
+.nav .su > li:hover {
+  background: var(--point-color);
+  transition: all 0.5s;
+}
+
+/* main */
+#main .slides {
+  height: 300px;
+  background: #ccc;
+  width: 1200px;
+  overflow: hidden;
+}
+
+#main .slides > ul {
+  width: 3600px;
+  position: relative;
+  transition: all 0.5s;
+}
+#main .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1200px;
+  height: 300px;
+  background: url(/images/s1.jpg) no-repeat center/cover;
+}
+#main .slide:nth-child(2) {
+  top: 0;
+  left: 1200px;
+  background: url(/images/s2.jpg) no-repeat center/cover;
+}
+#main .slide:nth-child(3) {
+  top: 0;
+  left: 2400px;
+  background: url(/images/s3.jpg) no-repeat center/cover;
+}
+
+#main .contents {
+  height: 200px;
+  display: grid;
+  grid-template-columns: 400px 400px 400px;
+}
+#main .contents > div {
+  padding: 10px 5px 0 5px;
+}
+#main .contents h3 {
+  background: var(--main-color);
+  display: inline;
+  padding: 5px;
+  border-radius: 4px 4px 0 0;
+}
+#main .contents ul {
+  background: var(--main-color);
+  height: 80%;
+  border-radius: 4px;
+  padding: 20px;
+}
+
+#main .contents li {
+  line-height: 30px;
+}
+
+#main .contents li > a {
+  display: block;
+}
+
+/* popup */
+.popup {
+  width: 600px;
+  height: 600px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  background: red;
+  display: none;
+}
+.popup.active {
+  display: block;
+}
+
+/* footer */
+#footer {
   height: 100px;
-  border: 1px solid red;
+  background: #aaa;
 }
